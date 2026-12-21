@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, onCleanup, onMount } from "solid-js";
+import { createMemo, createSignal, For, onSettled } from "solid-js";
 import * as THREE from "three";
 
 const navigation = [
@@ -33,7 +33,7 @@ const journey = [
 
 function ThreeScene() {
   let canvas!: HTMLCanvasElement;
-  onMount(() => {
+  onSettled(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let renderer: THREE.WebGLRenderer;
     try {
@@ -136,7 +136,7 @@ function ThreeScene() {
       if (!reduced) requestAnimationFrame(render);
     };
     render();
-    onCleanup(() => {
+    return () => {
       active = false;
       resize.disconnect();
       canvas.removeEventListener("pointermove", onPointer);
@@ -144,7 +144,7 @@ function ThreeScene() {
       coreMaterial.dispose();
       particleGeometry.dispose();
       renderer.dispose();
-    });
+    };
   });
   return <canvas class="hero-canvas" ref={canvas} aria-label="회전하는 3D 클라우드 오브젝트" role="img" />;
 }
@@ -160,7 +160,7 @@ export default function App() {
   const filteredProjects = createMemo(() => filter() === "ALL" ? projects : projects.filter((project) => project.category === filter()));
   const closeMenu = () => setMenuOpen(false);
 
-  onMount(() => {
+  onSettled(() => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -170,7 +170,7 @@ export default function App() {
       });
     }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
     document.querySelectorAll("[data-reveal], main section[id]").forEach((element) => observer.observe(element));
-    onCleanup(() => observer.disconnect());
+    return () => observer.disconnect();
   });
 
   return (
@@ -184,7 +184,7 @@ export default function App() {
             <span class="brand-symbol">N<span>.</span></span>
             <span class="brand-name">NOTLIKELION <small>ENGINEERING PORTFOLIO</small></span>
           </a>
-          <button class="menu-toggle" type="button" aria-label={menuOpen() ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menuOpen()} onClick={() => setMenuOpen(!menuOpen())}>
+          <button class="menu-toggle" type="button" aria-label={menuOpen() ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menuOpen()} onClick={() => { setMenuOpen(!menuOpen()); }}>
             <span></span><span></span>
           </button>
           <div class={"nav-links " + (menuOpen() ? "is-open" : "")}>
