@@ -1,7 +1,7 @@
 {
   "name": "notlikelion-portfolio",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,10 +11,12 @@
   },
   "dependencies": {
     "@solidjs/web": "2.0.6",
-    "solid-js": "2.0.6"
+    "solid-js": "2.0.6",
+    "three": "^0.182.0"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "3.0.1",
+    "@types/three": "^0.182.0",
     "typescript": "5.9.3",
     "vite": "8.4.4"
   }
