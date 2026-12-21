@@ -157,7 +157,6 @@ export default function App() {
   const [menuOpen, setMenuOpen] = createSignal(false);
   const [filter, setFilter] = createSignal("ALL");
   const [activeSection, setActiveSection] = createSignal("top");
-  const [copied, setCopied] = createSignal(false);
   const filteredProjects = createMemo(() => filter() === "ALL" ? projects : projects.filter((project) => project.category === filter()));
   const closeMenu = () => setMenuOpen(false);
 
@@ -173,16 +172,6 @@ export default function App() {
     document.querySelectorAll("[data-reveal], main section[id]").forEach((element) => observer.observe(element));
     onCleanup(() => observer.disconnect());
   });
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText("hello@notlikelion.dev");
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = "mailto:hello@notlikelion.dev";
-    }
-  };
 
   return (
     <>
@@ -282,7 +271,7 @@ export default function App() {
         </section>
 
         <section class="contact-section" id="contact">
-          <div class="contact-glow"></div><div class="wrap contact-inner"><Reveal><p class="section-kicker">05 / SAY HELLO</p><h2>Let's build<br /><span class="gradient-text">something reliable.</span></h2><p>함께 배우고, 만들고, 더 나은 운영을 고민할 기회를 기다립니다.</p><div class="contact-actions"><a class="button button-primary" href="https://github.com/notlikelion" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a><button class="button button-outline" onClick={copyEmail}>{copied() ? "Copied to clipboard ✓" : "Copy email address ⧉"}</button></div></Reveal><div class="contact-coordinate">37° 33' N<br />126° 58' E <span>SEOUL / KR</span></div></div>
+          <div class="contact-glow"></div><div class="wrap contact-inner"><Reveal><p class="section-kicker">05 / SAY HELLO</p><h2>Let's build<br /><span class="gradient-text">something reliable.</span></h2><p>함께 배우고, 만들고, 더 나은 운영을 고민할 기회를 기다립니다.</p><div class="contact-actions"><a class="button button-primary" href="https://github.com/notlikelion" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a><a class="button button-outline" href="#projects">Explore projects ↓</a></div></Reveal><div class="contact-coordinate">37° 33' N<br />126° 58' E <span>SEOUL / KR</span></div></div>
         </section>
       </main>
 
