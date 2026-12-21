@@ -184,7 +184,7 @@ export default function App() {
             <span class="brand-symbol">N<span>.</span></span>
             <span class="brand-name">NOTLIKELION <small>ENGINEERING PORTFOLIO</small></span>
           </a>
-          <button class="menu-toggle" type="button" aria-label={menuOpen() ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menuOpen()} onClick={() => { setMenuOpen(!menuOpen()); }}>
+          <button class="menu-toggle" type="button" aria-label={menuOpen() ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menuOpen() ? "true" : "false"} onClick={() => { setMenuOpen(!menuOpen()); }}>
             <span></span><span></span>
           </button>
           <div class={"nav-links " + (menuOpen() ? "is-open" : "")}>
