@@ -40,7 +40,7 @@ function TagList(props: { tags: string[]; primary?: boolean }) {
   return (
     <div class="tags">
       <For each={props.tags}>{(tag, index) =>
-        <span classList={{ tag: true, primary: props.primary === true && index() === 0 }}>{tag}</span>
+        <span class={props.primary && index() === 0 ? "tag primary" : "tag"}>{tag}</span>
       }</For>
     </div>
   );
@@ -63,13 +63,13 @@ export default function App() {
             class="menu-toggle"
             type="button"
             aria-label={menuOpen() ? "메뉴 닫기" : "메뉴 열기"}
-            aria-expanded={menuOpen()}
+            aria-expanded={menuOpen() ? "true" : "false"}
             aria-controls="primary-navigation"
-            onClick={() => setMenuOpen(!menuOpen())}
+            onClick={() => { setMenuOpen(!menuOpen()); }}
           >
             <span></span><span></span><span></span>
           </button>
-          <div id="primary-navigation" classList={{ "nav-links": true, "is-open": menuOpen() }}>
+          <div id="primary-navigation" class={menuOpen() ? "nav-links is-open" : "nav-links"}>
             <For each={navigation}>{(item) =>
               <a href={item.href} onClick={closeMenu}>{item.label}</a>
             }</For>
