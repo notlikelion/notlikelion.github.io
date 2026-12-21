@@ -14,8 +14,37 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@v0.8.15/dist/css/kit.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy.css">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "PretendardVariable";
+      src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2") format("woff2");
+      font-weight: 45 930;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Paperlogy";
+      src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2") format("woff2");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
   <style>
     @layer theme {
       :root {
@@ -44,13 +73,13 @@
       --green: #176b55;
       --orange: #d36b45;
       --content: 1120px;
-      font-family: "Pretendard Variable", Pretendard, sans-serif;
+      font-family: "PretendardVariable", Pretendard, sans-serif;
       scroll-behavior: smooth;
       scroll-padding-top: 5.5rem;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Pretendard Variable", Pretendard, sans-serif; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "PretendardVariable", Pretendard, sans-serif; }
     a { color: inherit; }
     a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: .25rem; }
     .skip-link { position: absolute; z-index: 20; top: .5rem; left: .5rem; padding: .7rem 1rem; transform: translateY(-160%); background: var(--ink); color: white; border-radius: .5rem; }
